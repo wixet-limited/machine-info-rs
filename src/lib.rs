@@ -7,6 +7,8 @@
 //! Also you can get a snapshot of your current hardware and system info
 //! It is meant to monitor a system so the performance is the priority. You can probe every second
 //! that it will not be harmful
+#[cfg(target_os = "linux")]
+mod amd;
 mod machine;
 mod model;
 mod monitor;
