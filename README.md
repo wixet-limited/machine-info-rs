@@ -57,6 +57,16 @@ fn main() {
 }
 ```
 
+## GPU support
+
+`Machine::system_info().graphics` lists NVIDIA GPUs when NVML is available and AMD
+PCI graphics devices on Linux via sysfs. AMD cards use their PCI address as the ID
+and fall back to a name containing the PCI vendor and device IDs when the driver
+doesn't provide a product name. Unavailable AMD VRAM and temperature readings
+are reported as zero.
+
+`Machine::graphics_status()` reports live GPU usage for NVIDIA GPUs through NVML.
+
 ## Features
 
 You can compile the library with `v4l` support for cameras scanning.

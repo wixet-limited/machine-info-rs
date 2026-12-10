@@ -16,7 +16,7 @@ fn list_cameras() -> Vec<Camera> {
 }
 
 /// Represents a machine. Currently you can monitor global CPU/Memory usage, processes CPU usage and the
-/// Nvidia GPU usage. You can also retrieve information about CPU, disks...
+/// NVIDIA GPU usage. System information includes NVIDIA GPUs and, on Linux, AMD PCI GPUs.
 pub struct Machine {
     monitor: Monitor,
     nvml: Option<nvml_wrapper::Nvml>,
@@ -51,8 +51,8 @@ impl Machine {
     /// Example
     /// ```
     /// use machine_info::Machine;
-    /// let m = Machine::new();
-    /// println!("{:?}", m.system_info())
+    /// let mut m = Machine::new();
+    /// println!("{:?}", m.system_info());
     /// ```
     pub fn system_info(& mut self) -> SystemInfo {
         let sys = System::new_all();
@@ -109,6 +109,9 @@ impl Machine {
         } else {
             None
         };
+
+        #[cfg(target_os = "linux")]
+        cards.extend(crate::amd::cards(Path::new("/sys/bus/pci/devices")));
         
         // Getting the model
         let model_path = Path::new("/sys/firmware/devicetree/base/model");
@@ -144,7 +147,7 @@ impl Machine {
             */
     }*/
 
-    /// The current usage of all graphic cards (if any)
+    /// The current usage of NVIDIA graphics cards available through NVML.
     /// Example
     /// ```
     /// use machine_info::Machine;
