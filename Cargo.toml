@@ -1,6 +1,6 @@
 [package]
 name = "machine-info"
-version = "1.0.9"
+version = "1.0.10"
 edition = "2021"
 rust-version = "1.95"
 license-file = "LICENSE"
