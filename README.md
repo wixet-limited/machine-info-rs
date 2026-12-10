@@ -74,6 +74,29 @@ nodes and their names from sysfs without native build dependencies.
 machine-info = { version = "1", features = ["v4l"] }
 ```
 
+## Releasing
+
+Merge the version bump in `Cargo.toml` into `master`. Tag that commit with the
+matching version and push the tag to GitHub. For example, for version `1.0.10`:
+
+```sh
+git switch master
+git pull --ff-only
+git tag -a v1.0.10 -m "Release v1.0.10"
+git push origin v1.0.10
+```
+
+GitHub Actions checks that the tag matches `Cargo.toml` and points to a commit
+on `master`. It publishes to crates.io after `Rust CI` passes.
+
+Publishing uses [crates.io Trusted Publishing][trusted-publishing]. In the
+[crate settings][crate-settings], the GitHub publisher must use owner
+`wixet-limited`, repository `machine-info-rs`, workflow `ci.yml`, and
+environment `crates-io`.
+
+[trusted-publishing]: https://crates.io/docs/trusted-publishing
+[crate-settings]: https://crates.io/crates/machine-info/settings
+
 ## Related Projects
 
 This crate is based on other awesome libraries like:
