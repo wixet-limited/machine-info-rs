@@ -66,16 +66,13 @@ fn temperature(device: &Path) -> Option<u32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{env, os::unix::fs::symlink, process, time::SystemTime};
+    use std::os::unix::fs::symlink;
+    use tempfile::tempdir;
 
     #[test]
     fn detects_amd_display_devices_even_without_driver_attributes() {
-        let timestamp = SystemTime::now()
-            .duration_since(SystemTime::UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        let root = env::temp_dir().join(format!("machine-info-pci-{}-{timestamp}", process::id()));
-        fs::create_dir(&root).unwrap();
+        let root = tempdir().unwrap();
+        let root = root.path();
         let pci_devices = root.join("pci");
         assert!(cards(&pci_devices).is_empty());
         fs::create_dir(&pci_devices).unwrap();
@@ -106,7 +103,6 @@ mod tests {
         fs::write(nvidia.join("class"), "0x030000\n").unwrap();
 
         let detected = cards(&pci_devices);
-        fs::remove_dir_all(&root).unwrap();
 
         assert_eq!(detected.len(), 2);
         assert_eq!(detected[0].id, "0000:03:00.0");

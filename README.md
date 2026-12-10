@@ -16,46 +16,39 @@ Get information about your machine and monitor the resources usage.
 
 ## Overview
 
-There are many crates to get information about your system. We actually are using some
-of them but this crate adds a feature to constantly monitor the system without a big
-overhead. 
+Machine Info collects a hardware and operating system snapshot. On Linux it also
+samples global CPU and memory usage and the CPU usage of explicitly tracked
+processes. Resource sampling reads procfs.
 
-You can probe your system for CPU or memory usage once per second and your machine performance will not be affected at all. Other crates consumed like 7-10% of CPU which
-is not acceptable. But to be fair, these other crates are doing many other things apart from getting the cpu/memory usage.
-
-This crate focus only on this, nothing else. Limited but lightweight. If you want a full featured crate better use other one.
+Building this version requires Rust 1.95 or newer.
 
 ## Example
 
-Just a simple monitoring
-
-```toml
-[dependencies]
-machine-info = "1.0.6"
-```
-Put this in your main.rs:
+This example samples the current process and the system once per second.
 
 ```rust
 use machine_info::Machine;
-use std::{thread, time};
+use std::{thread, time::Duration};
 
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut machine = Machine::new();
+    machine.track_process(std::process::id() as i32)?;
+    machine.system_status()?;
 
-fn main() {
-    let mut m = Machine::new();
-    // Please use a real PIDs!
-    m.track_process(132801).unwrap();
-    m.track_process(32930).unwrap();
-    
-    for _ in 1..100 {
-        let processes = m.processes_status();
-        let system = m.system_status();
-        let graphics = m.graphics_status();
-        println!("{:?} {:?} {:?}", processes, system, graphics);
-        
-        thread::sleep(time::Duration::from_millis(1000));
+    for _ in 0..10 {
+        thread::sleep(Duration::from_secs(1));
+        println!("{:?}", machine.system_status()?);
+        println!("{:?}", machine.processes_status());
+        println!("{:?}", machine.graphics_status());
     }
+
+    Ok(())
 }
 ```
+
+The first call to `system_status()` establishes the CPU baseline and returns 0%
+CPU usage. Memory usage is reported in KiB. Per-process CPU usage is relative
+to one logical CPU and can exceed 100% for multithreaded processes.
 
 ## GPU support
 
@@ -66,19 +59,16 @@ doesn't provide a product name. Unavailable AMD VRAM and temperature readings
 are reported as zero.
 
 `Machine::graphics_status()` reports live GPU usage for NVIDIA GPUs through NVML.
+Unavailable NVIDIA metrics are reported as zero.
 
 ## Features
 
-You can compile the library with `v4l` support for cameras scanning.
+Enable the `v4l` feature to list Video4Linux devices on Linux. It reads device
+nodes and their names from sysfs without native build dependencies.
 
 ```toml
 [dependencies]
-machine-info = { version = "1.0.6", features = ["v4l"] }
-```
-
-Your probably need to install libclang-dev package
-```
-sudo apt-get install libclang-dev
+machine-info = { version = "1", features = ["v4l"] }
 ```
 
 ## Related Projects
@@ -87,12 +77,10 @@ This crate is based on other awesome libraries like:
 
 * [`sysinfo`]: sysinfo is a crate used to get a system’s information.
 * [`nvml-wrapper`]: A safe and ergonomic Rust wrapper for the NVIDIA Management Library (NVML)
-* [`libv4l-rs`]: Safe video4linux (v4l) bindings
 
 
 [`sysinfo`]: https://github.com/GuillaumeGomez/sysinfo
 [`nvml-wrapper`]: https://github.com/Cldfire/nvml-wrapper
-[`libv4l-rs`]: https://github.com/raymanfx/libv4l-rs
 
 
 ## License
