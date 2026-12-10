@@ -1,12 +1,9 @@
 #![warn(rustdoc::invalid_rust_codeblocks)]
-#![deny(rustdoc::missing_doc_code_examples)]
 #![warn(missing_docs)]
 #![warn(rustdoc::missing_crate_level_docs)]
 
-//! CPU and memory monitor. You can retrieve the CPU, memory and GPU usage. Global and by processes
-//! Also you can get a snapshot of your current hardware and system info
-//! It is meant to monitor a system so the performance is the priority. You can probe every second
-//! that it will not be harmful
+//! Collect hardware information and monitor system and per-process resource usage.
+//! CPU and memory monitoring use Linux procfs. NVIDIA GPU monitoring uses NVML.
 #[cfg(target_os = "linux")]
 mod amd;
 mod machine;
@@ -17,6 +14,7 @@ mod monitor;
 pub mod camera;
 
 pub use machine::Machine;
-pub use model::{Disk, DiskUsage, Process, GraphicsProcessUtilization, SystemStatus, GraphicsUsage, Processor, GraphicCard, SystemInfo, Camera, NvidiaInfo};
-
-
+pub use model::{
+    Camera, Disk, DiskUsage, GraphicCard, GraphicsProcessUtilization, GraphicsUsage, NvidiaInfo,
+    Process, Processor, SystemInfo, SystemStatus,
+};

@@ -2,6 +2,7 @@
 name = "machine-info"
 version = "1.0.9"
 edition = "2021"
+rust-version = "1.95"
 license-file = "LICENSE"
 description = "CPU, GPU and memory monitor. Use it to track resources usage"
 readme = "README.md"
@@ -13,12 +14,17 @@ keywords = ["monitor", "nvidia", "gpu", "cpu", "memory"]
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
-sysinfo = {version = "0.26.4", default-features = false} # Disable multithread
-nvml-wrapper = "0.8.0"
+sysinfo = { version = "0.40.5", default-features = false, features = ["disk", "system"] }
+nvml-wrapper = "0.13.0"
+nvml-wrapper-sys = "0.10.0"
 anyhow = "1.0"
 log = "0.4"
-v4l = { version = "0.13.0", optional = true}
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["param"] }
+
+[dev-dependencies]
+tempfile = "3"
 
 [features]
-v4l = ["dep:v4l"]
+v4l = []

@@ -1,6 +1,6 @@
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 
-/// System status
+/// Disk capacity and usage.
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct DiskUsage {
@@ -16,27 +16,26 @@ pub struct DiskUsage {
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct Process {
-    /// Process identificator
+    /// Process ID.
     pub pid: i32,
-    /// Cpu used as percentage
+    /// CPU usage as a percentage of one logical CPU. Can exceed 100%.
     pub cpu: f64,
-    
 }
 
 /// Graphic card usage by process
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct GraphicsProcessUtilization {
-    /// Process identificator
+    /// Process ID.
     pub pid: u32,
-    /// Gpu identificator
+    /// GPU compute utilization as a percentage.
     pub gpu: u32,
-    /// Memory usage
+    /// GPU memory utilization as a percentage.
     pub memory: u32,
     /// Gpu encoder utilization as percentage
     pub encoder: u32,
     /// Gpu decoder utilization as percentage
-    pub decoder: u32    
+    pub decoder: u32,
 }
 
 /// Graphic card usage summary
@@ -47,7 +46,7 @@ pub struct GraphicsUsage {
     pub id: String,
     /// Memory utilization as percentage
     pub memory_usage: u32,
-    /// Memroy usage as bytes
+    /// Used video memory in bytes.
     pub memory_used: u64,
     /// Gpu encoder utilization as percentage
     pub encoder: u32,
@@ -57,15 +56,15 @@ pub struct GraphicsUsage {
     pub gpu: u32,
     /// Gpu temperature
     pub temperature: u32,
-    /// Processes using this GPU
-    pub processes: Vec<GraphicsProcessUtilization>
+    /// Latest buffered GPU utilization samples, one per process.
+    pub processes: Vec<GraphicsProcessUtilization>,
 }
 
 /// System global utilization
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct SystemStatus {
-    /// Total memory used
+    /// Memory used in KiB, saturated at `i32::MAX`.
     pub memory: i32,
     /// Total CPU used as percentage
     pub cpu: i32,
@@ -85,7 +84,7 @@ pub struct SystemInfo {
     pub hostname: String,
     /// Distribution id like ubuntu, neon, raspbian...
     pub distribution: String,
-    /// Total memory of the machine
+    /// Total RAM in bytes.
     pub memory: u64,
     /// Microprocessor description
     pub processor: Processor,
@@ -99,10 +98,10 @@ pub struct SystemInfo {
     pub cameras: Vec<Camera>,
     /// Nvidia driver info
     pub nvidia: Option<NvidiaInfo>,
-    /// If the machine supports vaapi
+    /// Whether the conventional Linux render node `/dev/dri/renderD128` exists.
     pub vaapi: bool,
     /// Machine model. Some machines has special models like rpi
-    pub model: Option<String>
+    pub model: Option<String>,
 }
 
 /// Information about microprocessor
@@ -114,7 +113,7 @@ pub struct Processor {
     /// Processor vendor
     pub vendor: String,
     /// Processor brand
-    pub brand: String
+    pub brand: String,
 }
 
 /// Information about a graphic card
@@ -123,14 +122,14 @@ pub struct Processor {
 pub struct GraphicCard {
     /// Device id
     pub id: String,
-    /// Device id
+    /// Device name.
     pub name: String,
     /// Device brand
     pub brand: String,
-    /// Total memory
+    /// Total video memory in bytes.
     pub memory: u64,
     /// Device temperature
-    pub temperature: u32
+    pub temperature: u32,
 }
 
 /// Information about a hard disk
@@ -148,7 +147,7 @@ pub struct Disk {
     /// Available space
     pub available: u64,
     /// Total size
-    pub size: u64
+    pub size: u64,
 }
 
 /// Connected camera information
@@ -158,17 +157,17 @@ pub struct Camera {
     /// The camera name
     pub name: String,
     /// Camera path like /dev/video0
-    pub path: String
+    pub path: String,
 }
 
 /// Nvidia drivers configuration
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NvidiaInfo {
-     /// Nvidia drivers
-     pub driver_version: String,
-     /// NVML version
-     pub nvml_version: String,
-     /// Cuda version
-     pub cuda_version: i32,
+    /// Nvidia drivers
+    pub driver_version: String,
+    /// NVML version
+    pub nvml_version: String,
+    /// Cuda version
+    pub cuda_version: i32,
 }
