@@ -6,7 +6,7 @@ rust-version = "1.95"
 license-file = "LICENSE"
 description = "CPU, GPU and memory monitor. Use it to track resources usage"
 readme = "README.md"
-repository = "https://github.com/wixet-limited/machine-info-rs"
+repository = "https://github.com/wixet-com/machine-info-rs"
 homepage = "https://wixet.com"
 
 categories = ["os"]

@@ -10,9 +10,9 @@ Get information about your machine and monitor the resources usage.
 [crates-badge]: https://img.shields.io/crates/v/machine-info.svg
 [crates-url]: https://crates.io/crates/machine-info
 [apache-badge]: https://img.shields.io/badge/license-apache2-blue.svg
-[apache-url]: https://github.com/wixet-limited/machine-info-rs/blob/master/LICENSE
-[ci-badge]: https://github.com/wixet-limited/machine-info-rs/actions/workflows/ci.yml/badge.svg?branch=master
-[ci-url]: https://github.com/wixet-limited/machine-info-rs/actions/workflows/ci.yml
+[apache-url]: https://github.com/wixet-com/machine-info-rs/blob/master/LICENSE
+[ci-badge]: https://github.com/wixet-com/machine-info-rs/actions/workflows/ci.yml/badge.svg?branch=master
+[ci-url]: https://github.com/wixet-com/machine-info-rs/actions/workflows/ci.yml
 
 [Website](https://wixet.com) |
 [API Docs](https://docs.rs/machine-info/latest/machine-info)
@@ -91,7 +91,7 @@ on `master`. It publishes to crates.io after `Rust CI` passes.
 
 Publishing uses [crates.io Trusted Publishing][trusted-publishing]. In the
 [crate settings][crate-settings], the GitHub publisher must use owner
-`wixet-limited`, repository `machine-info-rs`, workflow `ci.yml`, and
+`wixet-com`, repository `machine-info-rs`, workflow `ci.yml`, and
 environment `crates-io`.
 
 [trusted-publishing]: https://crates.io/docs/trusted-publishing
@@ -113,4 +113,4 @@ This crate is based on other awesome libraries like:
 
 This project is licensed under the [Apache 2 license].
 
-[Apache 2 license]: https://github.com/wixet-limited/machine-info-rs/blob/master/LICENSE
+[Apache 2 license]: https://github.com/wixet-com/machine-info-rs/blob/master/LICENSE
