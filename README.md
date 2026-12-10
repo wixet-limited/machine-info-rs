@@ -5,11 +5,14 @@ Get information about your machine and monitor the resources usage.
 
 [![Crates.io][crates-badge]][crates-url]
 [![Apache 2 licensed][apache-badge]][apache-url]
+[![CI][ci-badge]][ci-url]
 
 [crates-badge]: https://img.shields.io/crates/v/machine-info.svg
 [crates-url]: https://crates.io/crates/machine-info
 [apache-badge]: https://img.shields.io/badge/license-apache2-blue.svg
 [apache-url]: https://github.com/wixet-limited/machine-info-rs/blob/master/LICENSE
+[ci-badge]: https://github.com/wixet-limited/machine-info-rs/actions/workflows/ci.yml/badge.svg?branch=master
+[ci-url]: https://github.com/wixet-limited/machine-info-rs/actions/workflows/ci.yml
 
 [Website](https://wixet.com) |
 [API Docs](https://docs.rs/machine-info/latest/machine-info)
